@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-text: #2b2d42;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--soft-pink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Hearts */
+        .heart {
+            position: fixed;
+            top: -10%;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* The Enlarged Gift Container */
+        #card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px; /* Increased from 400px */
+            width: 95%;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden { display: none; }
+
+        /* Large Image Styling */
+        .gift-image {
+            width: auto;
+            height: auto; /* Maintains aspect ratio */
+            max-height: 500px; /* Limits height so it doesn't go off screen */
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 5px solid var(--soft-pink);
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h2 { color: var(--primary-pink); font-size: 1.8rem; margin-bottom: 10px; }
+        
+        /* Message Area */
+        .message {
+            text-align: left;
+            line-height: 1.8;
+            color: var(--dark-text);
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px 15px;
+            background: #fafafa;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-pink);
+        }
+
+        button {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <div id="card">
+        <div id="closed-state">
+            <div style="font-size: 80px; margin-bottom: 20px;">🎁</div>
+            <h2>For Someone Special</h2>
+            <p style="color: #666; margin-bottom: 30px;">I put a lot of heart into this. Click to see.</p>
+            <button onclick="revealGift()">Open Your Gift</button>
+        </div>
+
+        <div id="open-state" class="hidden">
+            <img src="C:\Users\dipta\Downloads\crush\WhatsApp Image 2025-06-30 at 00.02.39_959fc731.jpg" class="gift-image" alt="Special Memory">
+            
+            <h2>To my favorite person,</h2>
+            
+            <div class="message">
+                <p>
+                    [Your Long Message Starts Here]<br><br>
+                    You can type as much as you want now. Because the card is wider, 
+                    the text won't feel cramped even if you write several paragraphs. 
+                    The scrollbar on the side will appear automatically if you go over 
+                    the limit, so don't hold back!<br><br>
+                    Thank you for being you. You're rare, you're appreciated, and 
+                    you're loved more than a piece of code could ever express.<br><br>
+                    Warmly,<br>
+                    [Your Name]
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Background Animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+
+        setInterval(createHeart, 400);
+
+        // Transition Logic
+        function revealGift() {
+            document.getElementById('closed-state').classList.add('hidden');
+            document.getElementById('open-state').classList.remove('hidden');
+            // Little bounce effect on reveal
+            document.getElementById('card').style.transform = "scale(1.05)";
+            setTimeout(() => {
+                document.getElementById('card').style.transform = "scale(1)";
+            }, 500);
+        }
+    </script>
+</body>
+</html>
